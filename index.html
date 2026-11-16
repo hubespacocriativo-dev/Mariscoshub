@@ -112,6 +112,33 @@
   .btn-custom { display: inline-block; background: var(--azul); color: var(--navy); font-weight: 600; font-size: .92rem; padding: 14px 28px; border-radius: 100px; text-decoration: none; transition: background .2s, transform .2s; }
   .btn-custom:hover { background: var(--azul-dark); transform: translateY(-2px); }
 
+    /* DOCUMENTO (estrutura estilo PDF) */
+  .doc-page { max-width: 820px; margin: 0 auto 48px; background: var(--branco); border: 2px solid var(--dourado); border-radius: 20px; padding: 52px 48px; box-shadow: 0 2px 24px rgba(0,0,0,.07); }
+  .doc-kicker { font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: var(--dourado); font-weight: 600; margin-bottom: 14px; }
+  .doc-title { font-family: 'Playfair Display', serif; font-size: clamp(1.7rem, 3.2vw, 2.4rem); font-weight: 900; color: var(--navy); line-height: 1.15; margin-bottom: 14px; }
+  .doc-title em { font-style: italic; color: var(--azul); }
+  .doc-intro { font-size: .95rem; color: #4a5568; line-height: 1.7; font-weight: 300; margin-bottom: 32px; padding-bottom: 28px; border-bottom: 1px solid #edf2f7; }
+  .doc-block { margin-bottom: 30px; }
+  .doc-block h4 { display: flex; align-items: baseline; gap: 12px; font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: var(--navy); margin-bottom: 6px; }
+  .doc-block h4 span { color: var(--azul); font-size: 1.5rem; font-weight: 900; }
+  .doc-sub { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--azul); font-weight: 600; margin: 4px 0 8px 0; }
+  .doc-list { list-style: none; }
+  .doc-list li { display: flex; align-items: flex-start; gap: 10px; padding: 9px 0; border-bottom: 1px solid #f0f4f8; font-size: .9rem; color: #2d3748; line-height: 1.55; }
+  .doc-list li:last-child { border-bottom: none; }
+  .doc-list li::before { content: '✓'; color: var(--azul); font-weight: 700; flex-shrink: 0; }
+  .doc-list li.hi { color: var(--dourado); font-weight: 600; }
+  .doc-list li.hi::before { color: var(--dourado); }
+  .doc-minimo { display: inline-block; margin-top: 18px; font-size: .78rem; letter-spacing: .12em; text-transform: uppercase; color: var(--dourado); font-weight: 700; border: 1.5px solid var(--dourado); border-radius: 100px; padding: 8px 18px; }
+  .doc-invest { margin-top: 34px; background: var(--navy); border-radius: 16px; padding: 28px 32px; display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  .doc-invest small { display: block; font-size: .68rem; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.6); margin-bottom: 4px; }
+  .doc-invest strong { font-family: 'Playfair Display', serif; font-size: 2.1rem; font-weight: 900; color: var(--branco); line-height: 1; }
+  .doc-invest a { background: var(--dourado); color: #fff; font-weight: 600; font-size: .9rem; padding: 13px 24px; border-radius: 8px; text-decoration: none; transition: background .2s, transform .2s; }
+  .doc-invest a:hover { background: #b08a2e; transform: translateY(-2px); }
+  @media (max-width: 600px) {
+    .doc-page { padding: 34px 22px; }
+    .doc-invest { padding: 24px 22px; }
+  }
+
   /* CLIENTES */
   .clientes { padding: 80px 5vw; background: var(--branco); text-align: center; }
   .clientes h2 { font-family: 'Playfair Display', serif; font-size: clamp(1.6rem, 2.8vw, 2.4rem); font-weight: 900; color: var(--navy); margin-bottom: 8px; }
@@ -247,27 +274,70 @@
 
 <!-- PLANOS -->
 <section class="planos" id="planos">
-  <div class="planos-header reveal">
-    <p class="section-label">Plano</p>
-    <h2>Gestão do <em>Instagram</em></h2>
-    <a href="https://www.instagram.com/ssalog.com.br" target="_blank" style="display:inline-block; margin-top:10px; color:var(--azul); font-size:.95rem; font-weight:500; text-decoration:none; transition: opacity .2s;" onmouseover="this.style.opacity='.7'" onmouseout="this.style.opacity='1'">@ssalog.com.br</a>
-  </div>
-  <div style="max-width: 520px; margin: 0 auto;">
-    <div class="plano-card destaque reveal">
-      <p class="plano-tag gold">Para empresas</p>
-      <h3>Instagram <em class="gold">Empresarial</em></h3>
-      <p style="font-size:.82rem; color:var(--dourado); font-weight:600; margin-bottom:14px;">Publicações 3x na semana, distribuídas da seguinte forma:</p>
-      <ul class="plano-lista">
-        <li><span class="check">✓</span> 04 vídeos/mês Feed · 1x por semana</li>
-        <li><span class="check">✓</span> 08 artes estáticas/mês Feed · 2x por semana</li>
-        <li><span class="check">✓</span> Gestão completa do Instagram</li>
-        <li class="destaque-item"><span class="check gold">✓</span> 2 visitas mensais para captação</li>
-        <li><span class="check">✓</span> Calendário editorial mensal</li>
-        <li><span class="check">✓</span> Relatório mensal de desempenho</li>
-        <li><span class="check">✓</span> Suporte via WhatsApp</li>
-        <li><span class="check">✓</span> Auxílio em demandas off de comunicação do escritório</li>
+
+  <!-- Página 1: Gestão estratégica de marketing -->
+  <div class="doc-page reveal">
+    <p class="doc-kicker">Gestão estratégica de marketing</p>
+    <h3 class="doc-title">MC Engenharia <em>| Construtora &amp; Incorporadora</em></h3>
+    <p class="doc-intro">Uma gestão de marketing pensada para fortalecer a marca, ampliar sua presença no mercado e gerar novas oportunidades de negócio.</p>
+
+    <div class="doc-block">
+      <h4><span>01.</span> Estratégia e planejamento de marketing</h4>
+      <ul class="doc-list">
+        <li>Diagnóstico da comunicação atual e posicionamento da marca.</li>
+        <li>Planejamento estratégico de comunicação.</li>
+        <li>Alinhamento estratégico com a equipe responsável pelo tráfego pago.</li>
+        <li>Identificação e prospecção de influenciadores para a marca (em campanhas necessárias).</li>
+        <li>Suporte no planejamento geral de comunicação da empresa.</li>
       </ul>
-      <a href="https://wa.me/5599981407440?text=Olá!%20Tenho%20interesse%20no%20plano%20Instagram%20Empresarial%20para%20a%20SSA%20Log." target="_blank" class="btn-plano gold" style="margin-top:24px;">Investimento: R$ 1.000,00/mês →</a>
+    </div>
+
+    <div class="doc-block">
+      <h4><span>02.</span> Gestão de presença digital</h4>
+      <p class="doc-sub">Rede social: Instagram</p>
+      <ul class="doc-list">
+        <li>Planejamento e gestão completa do Instagram.</li>
+        <li>Produção de 08 vídeos estratégicos por mês, com frequência de 02 publicações por semana.</li>
+        <li>Criação de 08 artes estáticas por mês, com frequência de 02 publicações por semana.</li>
+        <li>Roteirização e direcionamento de conteúdo audiovisual.</li>
+        <li>Gestão de publicações e acompanhamento da presença digital (comentários e mensagem padrão no Direct).</li>
+        <li>Planejamento de calendário editorial mensal com funil de conteúdo: topo, meio e fundo de funil.</li>
+        <li class="hi">02 visitas mensais para captação de conteúdo (quinzenal).</li>
+        <li class="hi">01 visita mensal para cobertura de eventos e ações especiais.</li>
+        <li>Relatório mensal de desempenho e análise de resultados.</li>
+        <li>Suporte e comunicação via WhatsApp.</li>
+      </ul>
+    </div>
+
+    <div class="doc-invest">
+      <div>
+        <small>Investimento mensal</small>
+        <strong>R$ 1.500,00</strong>
+      </div>
+      <a href="https://wa.me/5599981407440?text=Olá!%20Tenho%20interesse%20na%20Gestão%20Estratégica%20de%20Marketing%20para%20a%20MC%20Engenharia." target="_blank">Quero esse plano →</a>
+    </div>
+  </div>
+
+  <!-- Página 2: Google Meu Negócio -->
+  <div class="doc-page reveal">
+    <p class="doc-kicker">Serviço adicional</p>
+    <h3 class="doc-title">Perfil da Empresa no <em>Google Meu Negócio</em></h3>
+
+    <div class="doc-block" style="margin-top:28px;">
+      <ul class="doc-list">
+        <li>Configuração e otimização completa da ficha.</li>
+        <li>02 publicações semanais, aproveitando conteúdos já publicados no Instagram.</li>
+        <li>Monitoramento e respostas a comentários e avaliações.</li>
+        <li>Recomendações de melhorias estratégicas mensais.</li>
+      </ul>
+    </div>
+
+    <div class="doc-invest">
+      <div>
+        <small>Investimento mensal</small>
+        <strong>R$ 300,00</strong>
+      </div>
+      <a href="https://wa.me/5599981407440?text=Olá!%20Tenho%20interesse%20no%20serviço%20de%20Google%20Meu%20Negócio%20para%20a%20MC%20Engenharia." target="_blank">Quero esse plano →</a>
     </div>
   </div>
 
@@ -298,6 +368,7 @@
       <span class="cliente-chip">Letícia Sá Odontologia</span>
       <span class="cliente-chip">Ana Moema Evelim Psicóloga</span>
       <span class="cliente-chip">Mycael Pneus</span>
+      <span class="cliente-chip">Pede um Help</span>
     </div>
   </div>
 </section>
